@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Who Built the World</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fafaf9; color: #451a03; overflow-x: hidden; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Horizontal Scroll Timeline */
+        .timeline-scroll { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .timeline-scroll::-webkit-scrollbar { display: none; }
+        .timeline-card { scroll-snap-align: center; flex-shrink: 0; }
+        
+        /* Smooth Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Icon Styling */
+        .icon-circle { width: 80px; height: 80px; background: #fef3c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+        
+        /* Card Hover */
+        .bio-card { transition: all 0.3s ease; border: 2px solid transparent; }
+        .bio-card:hover { transform: translateY(-5px); border-color: #92400e; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; align-items: center; justify-content: center; padding: 1rem; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 1rem; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; border: 4px solid #92400e; }
+        
+        /* Carousel */
+        .carousel { display: flex; transition: transform 0.5s ease; }
+        
+        /* Brown Accent Colors */
+        .text-brown-900 { color: #451a03; }
+        .text-brown-700 { color: #92400e; }
+        .bg-brown-100 { background-color: #fef3c7; }
+        .bg-brown-900 { background-color: #451a03; }
+        .border-brown-600 { border-color: #92400e; }
+    </style>
+</head>
+<body class="bg-stone-50">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-stone-200 z-40 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold serif text-brown-900">Women Who Built the World</h1>
+            <div class="hidden md:flex gap-6 text-sm font-medium text-brown-700">
+                <a href="#gallery" class="hover:text-brown-900 transition-colors">Gallery</a>
+                <a href="#mastercard" class="hover:text-brown-900 transition-colors">Mastercard Africa</a>
+                <a href="#timeline" class="hover:text-brown-900 transition-colors">Timeline</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6 bg-gradient-to-b from-amber-50 to-stone-50">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block p-4 bg-brown-100 rounded-full mb-6 text-4xl">👩‍🔬</div>
+            <h2 class="text-5xl md:text-7xl font-bold serif text-brown-900 mb-6 leading-tight fade-up">
+                Pioneers Who Changed<br>Our World
+            </h2>
+            <p class="text-xl text-brown-700 mb-8 max-w-2xl mx-auto fade-up" style="transition-delay: 0.2s;">
+                Celebrating 20 remarkable women—global pioneers and modern payment industry leaders—who built, discovered, and transformed our future.
+            </p>
+            <button onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})" 
+                    class="px-8 py-3 bg-brown-900 text-amber-50 rounded-full font-semibold hover:bg-brown-700 transition-all fade-up" style="transition-delay: 0.4s;">
+                Explore Stories
+            </button>
+        </div>
+    </section>
+
+    <!-- Global Pioneers Gallery -->
+    <section id="gallery" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold serif text-brown-900 mb-4">Global Pioneers</h3>
+                <p class="text-brown-700">15 women who built the foundations of our modern world</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pioneersGrid">
+                <!-- Cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Mastercard Africa Leaders -->
+    <section id="mastercard" class="py-20 px-6 bg-amber-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-block p-3 bg-white rounded-full mb-4 text-3xl">💳</div>
+                <h3 class="text-4xl font-bold serif text-brown-900 mb-4">Payment Industry Leaders</h3>
+                <p class="text-brown-700 max-w-2xl mx-auto">
+                    5 women at Mastercard transforming Africa's digital payment landscape and financial inclusion across West, East, and Southern Africa.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="mastercardGrid">
+                <!-- Mastercard cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Timeline -->
+    <section id="timeline" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-4xl font-bold serif text-brown-900 text-center mb-12">Journey Through Time</h3>
+            
+            <div class="timeline-scroll gap-6 pb-8" id="horizontalTimeline">
+                <!-- Timeline cards injected by JS -->
+            </div>
+            
+            <div class="text-center mt-4 text-brown-700 text-sm">← Scroll horizontally to explore →</div>
+        </div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content p-8">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-2xl text-brown-700 hover:text-brown-900">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brown-900 text-amber-50 py-12 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <h4 class="text-2xl font-bold serif mb-4">Women Who Built the World</h4>
+            <p class="text-amber-200/80">Honoring the architects of progress • 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data: 15 Global Pioneers
+        const globalPioneers = [
+            {
+                id: 1,
+                name: "Marie Curie",
+                years: "1867-1934",
+                icon: "⚛️",
+                field: "Science",
+                contribution: "First woman to win a Nobel Prize. Discovered polonium and radium, pioneering radioactivity research.",
+                quote: "Nothing in life is to be feared, it is only to be understood.",
+                today: "Her work laid the foundation for cancer treatment and X-ray technology used in hospitals worldwide today."
+            },
+            {
+                id: 2,
+                name: "Ada Lovelace",
+                years: "1815-1852",
+                icon: "💻",
+                field: "Technology",
+                contribution: "Created the first algorithm for Charles Babbage's early computer. First computer programmer.",
+                quote: "That brain of mine is something more than merely mortal.",
+                today: "Every software application, website, and digital device traces back to her foundational work in computing."
+            },
+            {
+                id: 3,
+                name: "Wangari Maathai",
+                years: "1940-2011",
+                icon: "🌳",
+                field: "Environment",
+                contribution: "Founded the Green Belt Movement, planting 50+ million trees. First African woman Nobel Peace Prize winner.",
+                quote: "Until you dig a hole and plant a tree, you haven't done a thing.",
+                today: "Her environmental activism inspires global climate movements and reforestation efforts today."
+            },
+            {
+                id: 4,
+                name: "Rosalind Franklin",
+                years: "1920-1958",
+                icon: "🧬",
+                field: "Science",
+                contribution: "Her X-ray diffraction images were crucial to discovering the DNA double helix structure.",
+                quote: "Science and everyday life cannot and should not be separated.",
+                today: "DNA research based on her work enables modern genetics, ancestry testing, and medical breakthroughs."
+            },
+            {
+                id: 5,
+                name: "Funmilayo Ransome-Kuti",
+                years: "1900-1978",
+                icon: "✊",
+                field: "Activism",
+                contribution: "First woman to drive in Nigeria. Led women's suffrage movement and fought colonial taxation.",
+                quote: "Women in Nigeria should come out in full force.",
+                today: "Her advocacy paved the way for women's political participation across Africa."
+            },
+            {
+                id: 6,
+                name: "Dr. Gladys West",
+                years: "1930-Present",
+                icon: "📍",
+                field: "Technology",
+                contribution: "Mathematical modeling of Earth's shape became the foundation for GPS technology.",
+                quote: "I was doing the math, doing the programming, doing the checking.",
+                today: "Every smartphone navigation app, delivery service, and ride-sharing platform relies on her mathematics."
+            },
+            {
+                id: 7,
+                name: "Miriam Makeba",
+                years: "1932-2008",
+                icon: "🎵",
+                field: "Arts & Activism",
+                contribution: "First African artist to win a Grammy. Used music to fight apartheid globally.",
+                quote: "I look at an ant and see myself: a native South African, endowed with strength.",
+                today: "Her cultural diplomacy model influences how artists today use their platforms for social change."
+            },
+            {
+                id: 8,
+                name: "Chimamanda Ngozi Adichie",
+                years: "1977-Present",
+                icon: "✍️",
+                field: "Literature",
+                contribution: "MacArthur Genius Grant recipient. 'We Should All Be Feminists' sparked global gender conversations.",
+                quote: "We teach girls to shrink themselves, to make themselves smaller.",
+                today: "Her TED talk remains a foundational text in modern feminist discourse and education."
+            },
+            {
+                id: 9,
+                name: "Ellen Johnson Sirleaf",
+                years: "1938-Present",
+                icon: "🏛️",
+                field: "Politics",
+                contribution: "First elected female head of state in Africa. President of Liberia and Nobel laureate.",
+                quote: "If your dreams do not scare you, they are not big enough.",
+                today: "Her leadership proved women's capability in African highest offices, inspiring female candidates continent-wide."
+            },
+            {
+                id: 10,
+                name: "Dr. Hadiyah-Nicole Green",
+                years: "1982-Present",
+                icon: "🔬",
+                field: "Science",
+                contribution: "Developed laser-activated nanoparticle cancer treatment without chemotherapy or radiation.",
+                quote: "I want to change the way we treat cancer.",
+                today: "Her innovation promises to revolutionize cancer treatment with fewer side effects than traditional methods."
+            },
+            {
+                id: 11,
+                name: "Frida Kahlo",
+                years: "1907-1954",
+                icon: "🎨",
+                field: "Art",
+                contribution: "Surrealist painter exploring identity, gender, and class. Cultural icon of resilience.",
+                quote: "I paint myself because I am so often alone and because I am the subject I know best.",
+                today: "Her unapologetic self-expression influences contemporary art, fashion, and body positivity movements."
+            },
+            {
+                id: 12,
+                name: "Katherine Johnson",
+                years: "1918-2020",
+                icon: "🚀",
+                field: "Mathematics",
+                contribution: "NASA mathematician whose calculations were critical to first U.S. crewed spaceflights.",
+                quote: "I counted everything. I counted the steps to the road, the steps up to church.",
+                today: "Her story in 'Hidden Figures' inspires STEM education programs for minority girls globally."
+            },
+            {
+                id: 13,
+                name: "Florence Nightingale",
+                years: "1820-1910",
+                icon: "🏥",
+                field: "Medicine",
+                contribution: "Founder of modern nursing. Pioneered data visualization and sanitary reform.",
+                quote: "I attribute my success to this: I never gave or took any excuse.",
+                today: "Modern nursing protocols, hospital hygiene standards, and healthcare data analysis stem from her work."
+            },
+            {
+                id: 14,
+                name: "Madame C.J. Walker",
+                years: "1867-1919",
+                icon: "💼",
+                field: "Business",
+                contribution: "First female self-made millionaire in America. Built haircare empire for Black women.",
+                quote: "Don't sit down and wait for the opportunities to come. Get up and make them.",
+                today: "Her entrepreneurship model inspires Black-owned beauty businesses and economic empowerment initiatives."
+            },
+            {
+                id: 15,
+                name: "Hypatia of Alexandria",
+                years: "c.355-415",
+                icon: "📐",
+                field: "Mathematics",
+                contribution: "First notable woman mathematician in history. Taught philosophy and astronomy.",
+                quote: "Reserve your right to think, for even to think wrongly is better than not to think at all.",
+                today: "She remains a symbol of women's intellectual capability in STEM fields throughout history."
+            }
+        ];
+
+        // Data: 5 Mastercard Africa Leaders (CORRECTED)
+        const mastercardLeaders = [
+            {
+                id: "m1",
+                name: "Folasade Femi-Lawal",
+                region: "West Africa",
+                role: "Country Manager & Area Business Head, West Africa",
+                icon: "💳",
+                contribution: "Leads Mastercard's strategic vision across West Africa, driving digital payment transformation and financial inclusion partnerships with major banks and fintechs.",
+                quote: "I am eager to support the Nigerian government's agenda for developing a powerful, inclusive and secure digital economy.",
+                today: "She drives initiatives like the MADE Alliance to support 1 million farmers with digital identities and expands contactless payments across Nigeria, Ghana, and Côte d'Ivoire."
+            },
+            {
+                id: "m2",
+                name: "Omoke Adebanjo",
+                region: "East Africa & EEMEA",
+                role: "Senior Vice President, Merchants & Commerce, EEMEA",
+                icon: "🌍",
+                contribution: "Oversees merchant relationships across 80 markets in Eastern Europe, Middle East, and Africa. Former General Manager for Anglophone West Africa.",
+                quote: "I have had the opportunity to create business and social impact via strategic partnerships with fintechs, regulators, and financial institutions.",
+                today: "She enables cashless economy agendas and large-scale financial inclusion programs across emerging markets, recognized as one of Nigeria's top 100 Career Women."
+            },
+            {
+                id: "m3",
+                name: "Suzanne Morel",
+                region: "Southern Africa (Previous) & Global",
+                role: "Former Country Manager, South Africa; Current EVP, Strategy, Product & Engineering",
+                icon: "🏦",
+                contribution: "Previously led Mastercard South Africa and championed women entrepreneurs through the Mastercard Index of Women Entrepreneurs. Now drives global strategy for Product and Engineering.",
+                quote: "Collectively, we need to ensure we offer the right support and innovation to enable female entrepreneurs to thrive.",
+                today: "While she now serves in a global strategy role, her previous leadership in South Africa established key initiatives supporting women entrepreneurs that continue to impact the region."
+            },
+            {
+                id: "m4",
+                name: "Salah Goss",
+                region: "East Africa (Lab of Financial Inclusion)",
+                role: "Head of Lab for Financial Inclusion, Mastercard",
+                icon: "💡",
+                contribution: "Leads Mastercard's Lab of Financial Inclusion, creating products supporting education, agriculture, and SMEs across Africa.",
+                quote: "Only by taking a partnership approach are we able to generate ideas and address local challenges relevant to underserved populations.",
+                today: "Her Kupaa digital payments tool serves 350+ schools with 160,000+ students, making school fee payments easier for African families."
+            },
+            {
+                id: "m5",
+                name: "Amnah Ajmal",
+                region: "Middle East & Africa",
+                role: "Executive Vice President, Market Development, Mastercard EEMEA",
+                icon: "📈",
+                contribution: "Leads P&L across multiple business verticals in EEMEA, driving market development and expansion strategies.",
+                quote: "Women-owned and led businesses are a powerful force in the global economy and key drivers of economic transformation.",
+                today: "She spearheads the Mastercard Women SME Leaders Awards recognizing women entrepreneurs across Middle East and Africa, fostering economic empowerment."
+            }
+        ];
+
+        // Timeline Data
+        const timelineData = [
+            { year: "c. 400 AD", name: "Hypatia", event: "Teaching mathematics and philosophy in Alexandria" },
+            { year: "1820", name: "Florence Nightingale", event: "Born - Founder of modern nursing" },
+            { year: "1867", name: "Marie Curie", event: "Born - Pioneer of radioactivity" },
+            { year: "1900", name: "Funmilayo Ransome-Kuti", event: "Born - Nigerian women's rights activist" },
+            { year: "1918", name: "Katherine Johnson", event: "Born - NASA mathematician" },
+            { year: "1930", name: "Dr. Gladys West", event: "Born - GPS mathematics pioneer" },
+            { year: "1940", name: "Wangari Maathai", event: "Born - Environmental revolutionary" },
+            { year: "2004", name: "Wangari Maathai", event: "Wins Nobel Peace Prize" },
+            { year: "2006", name: "Ellen Johnson Sirleaf", event: "Elected Africa's first female president" },
+            { year: "2018", name: "Dr. Gladys West", event: "Inducted into Air Force Hall of Fame" },
+            { year: "2024", name: "Folasade Femi-Lawal", event: "Appointed Mastercard West Africa Country Manager" }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPioneers();
+            renderMastercardLeaders();
+            renderTimeline();
+            initScrollAnimations();
+        });
+
+        // Render Global Pioneers
+        function renderPioneers() {
+            const grid = document.getElementById('pioneersGrid');
+            globalPioneers.forEach((woman, index) => {
+                const card = document.createElement('div');
+                card.className = 'bio-card bg-white rounded-xl p-6 cursor-pointer border border-stone-200';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.onclick = () => openModal(woman, 'global');
+                
+                card.innerHTML = `
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="icon-circle flex-shrink-0">${woman.icon}</div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brown-900 serif">${woman.name}</h4>
+                            <p class="text-sm text-brown-700">${woman.years} • ${woman.field}</p>
+                        </div>
+                    </div>
+                    <p class="text-brown-900 font-medium mb-3 line-clamp-3">${woman.contribution}</p>
+                    <div class="flex items-center text-brown-700 text-sm font-semibold">
+                        <span>Read full story</span>
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Mastercard Leaders
+        function renderMastercardLeaders() {
+            const grid = document.getElementById('mastercardGrid');
+            mastercardLeaders.forEach((woman, index) => {
+                const card = document.createElement('div');
+                card.className = 'bio-card bg-white rounded-xl p-6 cursor-pointer border-2 border-amber-200 shadow-lg';
+                card.onclick = () => openModal(woman, 'mastercard');
+                
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-2xl">${woman.icon}</div>
+                        <div class="px-3 py-1 bg-amber-100 text-brown-900 text-xs font-bold rounded-full">${woman.region}</div>
+                    </div>
+                    <h4 class="text-xl font-bold text-brown-900 serif mb-1">${woman.name}</h4>
+                    <p class="text-sm text-brown-700 mb-3 font-medium">${woman.role}</p>
+                    <p class="text-brown-900 text-sm line-clamp-3 mb-4">${woman.contribution}</p>
+                    <div class="pt-3 border-t border-amber-100">
+                        <p class="text-xs text-brown-700 font-semibold uppercase tracking-wider">Payment Industry Impact</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Horizontal Timeline
+        function renderTimeline() {
+            const container = document.getElementById('horizontalTimeline');
+            timelineData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'timeline-card w-72 bg-white rounded-xl p-6 border border-stone-200 shadow-sm';
+                
+                card.innerHTML = `
+                    <div class="text-3xl font-bold serif text-brown-900 mb-2">${item.year}</div>
+                    <div class="w-12 h-1 bg-amber-400 mb-3"></div>
+                    <h5 class="font-bold text-brown-900 mb-1">${item.name}</h5>
+                    <p class="text-sm text-brown-700">${item.event}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Modal Functions
+        function openModal(person, type) {
+            const modal = document.getElementById('detailModal');
+            const body = document.getElementById('modalBody');
+            
+            const isGlobal = type === 'global';
+            const icon = isGlobal ? person.icon : person.icon;
+            const subtitle = isGlobal ? `${person.years} • ${person.field}` : `${person.role} • ${person.region}`;
+            const impactTitle = isGlobal ? "Why It Matters Today" : "Payment Industry Impact";
+            
+            body.innerHTML = `
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center text-4xl mx-auto mb-4">${icon}</div>
+                    <h2 class="text-3xl font-bold serif text-brown-900 mb-2">${person.name}</h2>
+                    <p class="text-brown-700 font-medium">${subtitle}</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-brown-600">
+                        <p class="text-brown-900 italic serif text-lg">"${person.quote}"</p>
+                    </div>
+                    
+                    <div>
+                        <h5 class="font-bold text-brown-900 uppercase tracking-wider text-sm mb-2">Key Contribution</h5>
+                        <p class="text-brown-800 leading-relaxed">${person.contribution}</p>
+                    </div>
+                    
+                    <div class="bg-stone-50 p-4 rounded-lg">
+                        <h5 class="font-bold text-brown-900 uppercase tracking-wider text-sm mb-2">${impactTitle}</h5>
+                        <p class="text-brown-700 leading-relaxed">${person.today}</p>
+                    </div>
+                </div>
+                
+                <button onclick="closeModal()" class="mt-8 w-full py-3 bg-brown-900 text-amber-50 rounded-lg font-semibold hover:bg-brown-700 transition-colors">
+                    Close
+                </button>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
